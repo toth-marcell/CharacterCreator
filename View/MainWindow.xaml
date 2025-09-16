@@ -1,0 +1,50 @@
+﻿<Window x:Class="CharacterCreator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CharacterCreator"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Grid.RowSpan="2">
+            <StackPanel>
+                <Label Content="{Binding Strength}" ContentStringFormat="Strength {0}"/>
+                <Slider Value="{Binding Strength}" Minimum="0" Maximum="100"/>
+
+                <Label Content="{Binding Dexterity}" ContentStringFormat="Dexterity {0}"/>
+                <Slider Value="{Binding Dexterity}" Minimum="0" Maximum="100"/>
+
+                <Label Content="{Binding Constitution}" ContentStringFormat="Constitution {0}"/>
+                <Slider Value="{Binding Constitution}" Minimum="0" Maximum="100"/>
+
+                <Label Content="{Binding Intelligence}" ContentStringFormat="Intelligence {0}"/>
+                <Slider Value="{Binding Intelligence}" Minimum="0" Maximum="100"/>
+
+                <Label Content="{Binding Wisdom}" ContentStringFormat="Wisdom {0}"/>
+                <Slider Value="{Binding Wisdom}" Minimum="0" Maximum="100"/>
+
+                <Label Content="{Binding Charisma}" ContentStringFormat="Charisma {0}"/>
+                <Slider Value="{Binding Charisma}" Minimum="0" Maximum="100"/>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.ColumnSpan="2">
+            <Button Content="Create random character" Command="{Binding NewRandomCharCommand}" Padding="50,10" Margin="0,0,10,0"/>
+        </StackPanel>
+        <Image Source="{Binding CharImage}" Grid.Column="1"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Column="1" Grid.Row="1">
+            <Button Content="1" Command="{Binding ChangeCharImageCommand}" CommandParameter="1" Padding="20,10" Margin="0,10,10,10"/>
+            <Button Content="2" Command="{Binding ChangeCharImageCommand}" CommandParameter="2" Padding="20,10" Margin="0,10,10,10"/>
+            <Button Content="3" Command="{Binding ChangeCharImageCommand}" CommandParameter="3" Padding="20,10" Margin="0,10,0,10"/>
+        </StackPanel>
+    </Grid>
+</Window>
